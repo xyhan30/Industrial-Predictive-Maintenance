@@ -1,129 +1,156 @@
-# Industrial Predictive Maintenance Using Python
+# Industrial Predictive Maintenance: Statistical Analysis and Machine Learning
 
-## Overview
+## 1. Project Overview
 
-This project applies statistical analysis and machine learning techniques to investigate industrial machine failures using the **AI4I 2020 Predictive Maintenance Dataset** from the UCI Machine Learning Repository.
+This project investigates the application of statistical analysis and machine learning techniques to industrial predictive maintenance.
 
-The project explores relationships between machine operating conditions and failure events, performs statistical hypothesis testing, and develops classification models for predictive maintenance.
+Using the AI4I 2020 Predictive Maintenance Dataset, the project examines the relationships between machine operating conditions and equipment failures, develops classification models to predict potential failures, and evaluates their effectiveness in supporting proactive maintenance decisions.
 
-**Dataset note:** The AI4I 2020 dataset is simulated and designed to reflect predictive maintenance scenarios. It does not contain real-world industrial sensor recordings.
+The analysis integrates exploratory data analysis (EDA), statistical hypothesis testing, feature analysis, Principal Component Analysis (PCA), and machine learning model optimization.
 
-## Objectives
+## 2. Dataset Description
 
-- Explore machine operating conditions and failure patterns through exploratory data analysis (EDA).
-- Investigate relationships between sensor measurements and machine failures.
-- Apply statistical tests to compare failure and non-failure groups.
-- Develop and evaluate Logistic Regression and Random Forest models.
-- Compare model performance using metrics suitable for imbalanced classification.
+**Dataset:** AI4I 2020 Predictive Maintenance Dataset  
+**Source:** UCI Machine Learning Repository  
+**Observations:** 10,000  
+**Predictive Features:** 6  
+**Target Variable:** Machine Failure
 
-## Dataset
+The dataset contains machine operating information, including:
 
-- **Source:** [UCI AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
-- **Observations:** 10,000
-- **Original variables:** 14
-- **Target:** Machine failure
+- Air Temperature [K]
+- Process Temperature [K]
+- Rotational Speed [rpm]
+- Torque [Nm]
+- Tool Wear [min]
+- Machine Type
 
-Six predictors were used: product type, air temperature, process temperature, rotational speed, torque, and tool wear.
+The target variable indicates whether a machine failure occurred.
 
-Identifier variables and failure-mode labels were excluded to avoid data leakage.
+## 3. Methodology
 
-## Tools and Technologies
+### 3.1 Exploratory Data Analysis (EDA)
 
-- **Language:** Python
-- **Data analysis:** Pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn
-- **Statistical analysis:** SciPy
-- **Machine learning:** Scikit-learn
-- **Environment:** Jupyter Notebook
+- Examined dataset structure, variable types, and missing values.
+- Investigated descriptive statistics and variable distributions.
+- Analyzed machine failure frequency and class imbalance.
+- Explored relationships between operating conditions and machine failures.
+- Visualized feature distributions and correlations.
 
-## Methodology
+### 3.2 Statistical Analysis
 
-### 1. Exploratory Data Analysis
+- Conducted correlation analysis to investigate relationships between numerical variables and machine failure.
+- Performed chi-square testing to examine the association between machine type and failure occurrence.
+- Applied Cramér's V to evaluate the strength of categorical associations.
+- Compared average tool wear between failed and non-failed machines.
 
-- Examined dataset structure, missing values, and duplicate records.
-- Analyzed machine failure distribution and failure rates across product types.
-- Compared sensor measurements between failure and non-failure groups.
-- Investigated correlations among operating variables.
-- Identified potential outliers using the Interquartile Range (IQR) method.
+### 3.3 Feature Analysis and Dimensionality Reduction
 
-### 2. Statistical Analysis
+- Examined relationships among operational variables.
+- Applied Principal Component Analysis (PCA) to explore data structure and dimensionality.
+- Evaluated feature importance to identify important predictors of machine failure.
+- Used permutation feature importance and Partial Dependence Plots (PDP) to support model interpretation.
 
-- Conducted Welch's independent-samples t-tests.
-- Applied a chi-square test to examine the association between product type and machine failure.
-- Calculated Cohen's d and Cramér's V to assess effect sizes.
+### 3.4 Machine Learning and Model Optimization
 
-### 3. Predictive Modeling
+Developed and compared three classification models:
 
-Developed two classification models:
+1. Logistic Regression (Baseline Model)
+2. Random Forest Classifier
+3. Optimized Random Forest Classifier
 
-- Logistic Regression
-- Random Forest
+The modeling workflow included data preprocessing, model training, hyperparameter optimization, and evaluation using an independent test set.
 
-Categorical variables were one-hot encoded, and numerical variables were standardized. The dataset was divided into training and testing sets using an 80:20 stratified split. Class weighting was applied to address class imbalance.
+## 4. Key Findings
 
-### 4. Model Evaluation
+### 4.1 Class Imbalance
 
-Evaluated model performance using accuracy, precision, recall, F1-score, ROC-AUC, confusion matrices, and ROC curves.
+Machine failures account for 339 out of 10,000 observations (3.39%), indicating substantial class imbalance.
 
-## Key Findings
+This highlights the importance of evaluating precision, recall, and F1-score rather than relying exclusively on accuracy.
 
-### Exploratory and Statistical Analysis
+### 4.2 Operational Factors Associated with Machine Failure
 
-- Machine failures accounted for **3.39%** of all observations.
-- Failed machines showed higher average torque and tool wear.
-- Torque had the strongest positive correlation with machine failure among the numerical predictors.
-- Torque showed a large group difference (Cohen's d ≈ 1.08).
-- Product type had a statistically significant but very weak association with machine failure (Cramér's V ≈ 0.037).
+Torque and tool wear emerged as important variables in the failure analysis.
 
-### Model Performance
+Key observations include:
 
-**Logistic Regression**
-- Accuracy: 82.45%
-- Precision: 14.18%
-- Recall: 82.35%
-- F1-score: 24.19%
-- ROC-AUC: 0.9070
+- Torque showed a positive correlation with machine failure (0.1913).
+- Tool wear also showed a positive correlation (0.1054).
+- Average tool wear was approximately 143.78 minutes for failed machines, compared with 106.69 minutes for non-failed machines.
 
-**Random Forest**
-- Accuracy: 97.90%
-- Precision: 70.31%
-- Recall: 66.18%
-- F1-score: 68.18%
-- ROC-AUC: 0.9721
+These findings suggest that operational stress and accumulated tool wear are relevant indicators associated with machine failure.
 
-Random Forest achieved stronger overall performance, while Logistic Regression achieved higher recall at the default classification threshold.
+### 4.3 Optimized Random Forest Performance
 
-### Feature Importance
+The optimized Random Forest model achieved the following results on the independent test set:
 
-The three most important predictors in the Random Forest model were:
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 97.95% |
+| Precision | 71.43% |
+| Recall | 66.18% |
+| F1 Score | 68.70% |
+| ROC-AUC | 97.21% |
 
-1. Torque: 30.59%
-2. Rotational speed: 29.74%
-3. Tool wear: 20.94%
+The model demonstrated strong overall discrimination performance while identifying approximately two-thirds of actual failure cases.
 
-Together, these features accounted for approximately **81.82%** of total feature importance. Feature importance reflects model reliance, not causal relationships.
+However, the recall score indicates that further improvements in failure detection remain important.
 
-## Visualizations
+## 5. Business Implications
 
-The `figures/` directory contains 14 visualizations, including:
+The findings demonstrate the potential value of predictive analytics in industrial maintenance management.
 
-- Machine failure distribution and failure rates by product type
-- Sensor measurement comparisons and correlation heatmap
-- Rotational speed distribution and outlier analysis
-- Model confusion matrices and ROC curve comparison
-- Random Forest feature importance
-- Model performance comparison
+Potential applications include:
 
-## Repository Contents
+- Identifying machines with elevated failure risks.
+- Monitoring torque and tool wear as important operational indicators.
+- Supporting preventive maintenance scheduling.
+- Reducing unexpected equipment downtime.
+- Improving maintenance resource allocation through data-driven decisions.
 
-- `Industrial-Predictive-Maintenance.ipynb` — Jupyter Notebook containing the analysis and modeling workflow.
-- `data/` — Dataset used in the project.
-- `figures/` — Generated data visualizations.
+## 6. Limitations and Future Improvements
 
-## Limitations and Future Work
+- The dataset contains a relatively small proportion of failure observations.
+- Model performance may not generalize directly to real-world industrial environments.
+- Further validation using real-world operational data is necessary.
+- Future work could explore cost-sensitive learning, alternative classification algorithms, and classification threshold optimization to improve failure detection.
 
-The dataset is simulated, so model performance may not generalize directly to real industrial environments. Future work could include hyperparameter tuning, decision-threshold optimization, and validation using real-world industrial data.
+## 7. Technologies and Tools
 
-## Reference
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
 
-UCI Machine Learning Repository. [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset).
+## 8. Repository Structure
+
+```text
+Industrial-Predictive-Maintenance/
+│
+├── data/
+│   └── ai4i2020.csv
+│
+├── figures/
+│   └── 18 analytical and model evaluation visualizations
+│
+├── industrial_predictive_maintenance.ipynb
+│
+├── README.md
+└── .gitignore
+```
+
+## 9. Project Files
+
+- **Jupyter Notebook:** Contains the complete analytical workflow, including exploratory data analysis, statistical analysis, PCA, feature analysis, model development, optimization, and evaluation.
+- **Data:** Contains the AI4I 2020 Predictive Maintenance Dataset.
+- **Figures:** Contains 18 visualizations generated throughout the project.
+
+## 10. References
+
+- UCI Machine Learning Repository. *AI4I 2020 Predictive Maintenance Dataset.*
+
+  [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
